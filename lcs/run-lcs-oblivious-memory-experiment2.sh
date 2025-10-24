@@ -1,12 +1,12 @@
 #!/bin/bash
 set -ex
-g++ -std=c++11 lcs-classic.cpp -o lcs_classic
-g++ -std=c++11 lcs-hirschberg.cpp -o lcs_hirschberg
-g++ -std=c++11 lcs-oblivious.cpp -o lcs_oblivious
+g++ -std=c++11 lcs-classic-bench.cpp -o lcs-classic-bench
+g++ -std=c++11 lcs-hirschberg-bench.cpp -o lcs-hirschberg-bench
+g++ -std=c++11 lcs-oblivious.cpp -o lcs-oblivious
 
 # declare -a length=( 262144 524288 1048576 2097152 ) experiment2
 declare -a length=( 524288 1048576 2097152 4194304 ) #experiment 2a
-declare -a programs=( "lcs_hirschberg" "lcs_oblivious" )
+declare -a programs=( "lcs-classic-bench" "lcs-hirschberg-bench" "lcs-oblivious" )
 memory=4194304
 
 for l in "${length[@]}" ; do

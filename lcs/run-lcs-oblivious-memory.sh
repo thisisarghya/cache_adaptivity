@@ -1,12 +1,11 @@
 #!/bin/bash
 set -ex
-g++ -std=c++11 lcs-classic.cpp -o lcs_classic
-g++ -std=c++11 lcs-hirschberg.cpp -o lcs_hirschberg
-g++ -std=c++11 lcs-oblivious.cpp -o lcs_oblivious
+g++ -std=c++11 lcs-classic-bench.cpp -o lcs-classic-bench
+g++ -std=c++11 lcs-hirschberg-bench.cpp -o lcs-hirschberg-bench
+g++ -std=c++11 lcs-oblivious.cpp -o lcs-oblivious
 
 declare -a length=( 524288 ) #( 65536 131072 262144 524288 )
-declare -a programs=( "lcs_hirschberg" "lcs_oblivious" )
-
+declare -a programs=( "lcs-classic-bench" "lcs-hirschberg-bench" "lcs-oblivious" )
 for l in "${length[@]}" ; do
 	for p in "${programs[@]}" ; do
 		filename="data/data-"$l".in"
