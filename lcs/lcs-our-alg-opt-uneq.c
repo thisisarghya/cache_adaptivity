@@ -250,9 +250,9 @@ void copy_seq( int j )
   Y = YS[ j ];
 }
 
-int lcs_inverted_triangle( int bi, int bj, int n );
+void lcs_inverted_triangle( int bi, int bj, int n );
 
-int lcs_straight_triangle( int bi, int bj, int n )
+void lcs_straight_triangle( int bi, int bj, int n )
 {
   int i, j, k, l, lt, nn;
 
@@ -283,12 +283,10 @@ int lcs_straight_triangle( int bi, int bj, int n )
       if ( xp >= bi + nn ) lcs_straight_triangle( bi + nn, bj, nn );
       if ( yp >= bj + nn ) lcs_straight_triangle( bi, bj + nn, nn );
     }
-
-  return 0;
 }
 
 
-int lcs_inverted_triangle( int bi, int bj, int n )
+void lcs_inverted_triangle( int bi, int bj, int n )
 {
   int i, j, k, l, lt, nn;
 
@@ -325,7 +323,7 @@ int lcs_inverted_triangle( int bi, int bj, int n )
 }
 
 
-int rec_LCS( int bi, int bj, int n, int f )
+void rec_LCS( int bi, int bj, int n, int f )
 {
   int i, j, k, mm, nn, b = bi - bj, sv;
 
@@ -426,7 +424,7 @@ int rec_LCS( int bi, int bj, int n, int f )
 }
 
 
-int rec_linear_LCS( int r, int n )
+void rec_linear_LCS( int r, int n )
 {
   int i, j, k, l, t;
 
@@ -471,7 +469,7 @@ int find_rec_LCS( void )
 }
 
 
-int verify( void )
+void verify( void )
 {
   int i, j;
 

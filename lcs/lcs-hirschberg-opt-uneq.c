@@ -403,7 +403,7 @@ int ALG_Hirschberg( void )
 }
 
 
-int verify( void )
+void verify( void )
 {
   int i, j;
 

@@ -259,7 +259,6 @@ int main( int argc, char *argv[ ] )
     getrusage( RUSAGE_SELF, &ru[ i + 1 ] );
   }
 
-  print_io_data();
   //  c2 = CLOCK;
   //  tck = c2 - c1;
   ut =  ru[ r ].ru_utime.tv_sec + ( ru[ r ].ru_utime.tv_usec * 0.000001 )

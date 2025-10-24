@@ -258,7 +258,7 @@ void copy_seq( int j )
 }
 
 
-int lcs_straight_triangle( int bi, int bj, int n )
+void lcs_straight_triangle( int bi, int bj, int n )
 {
   int i, j, k, l, lt, nn;
 
@@ -289,8 +289,6 @@ int lcs_straight_triangle( int bi, int bj, int n )
       if ( xp >= bi + nn ) lcs_straight_triangle( bi + nn, bj, nn );
       if ( yp >= bj + nn ) lcs_straight_triangle( bi, bj + nn, nn );
     }
-
-  return 0;
 }
 
 
