@@ -1,6 +1,6 @@
 C_OPT = -std=c++11 
 
-KERNELS = lcs-classic-bench lcs-classic lcs-hirschberg-bench lcs-hirschberg lcs-oblivious lcs-our-alg-opt-uneq
+KERNELS = lcs-classic-bench lcs-classic lcs-hirschberg-bench lcs-hirschberg lcs-oblivious-bench lcs-oblivious
 SUITE = $(KERNELS)
 
 .PHONY: lcs
