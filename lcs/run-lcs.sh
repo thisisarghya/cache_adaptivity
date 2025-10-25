@@ -13,10 +13,7 @@ numruns=1
 
 for (( j=0; j<=${#ip_size[@]}-1; j++ ));
 do
-cgexec -g memory:cache-test-arghya ./lcs-hirschberg-opt-uneq ${ip_size[$j]} $numruns < data/data-${ip_size[$j]}.in
-cgexec -g memory:cache-test-arghya ./lcs-our-alg-opt-uneq ${ip_size[$j]} $numruns < data/data-${ip_size[$j]}.in
-#cgexec -g memory:cache-test-arghya 
-./lcs-classic ${ip_size[$j]} $numruns < data/data-${ip_size[$j]}.in 
+cgexec -g memory:cache-test-arghya ./lcs-classic ${ip_size[$j]} $numruns < data/data-${ip_size[$j]}.in 
+cgexec -g memory:cache-test-arghya ./lcs-hirschberg ${ip_size[$j]} $numruns < data/data-${ip_size[$j]}.in
+cgexec -g memory:cache-test-arghya ./lcs-oblivious ${ip_size[$j]} $numruns < data/data-${ip_size[$j]}.in
 done
-
-

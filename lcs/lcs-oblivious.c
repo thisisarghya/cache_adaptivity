@@ -1,7 +1,6 @@
 /*
-Originally in C: Cache-oblivious LCS algorithm from SODA'06.
+Our cache-oblivious LCS algorithm from SODA'06.
 Last Update: Sep 04, 2006 ( Rezaul Alam Chowdhury, UT Austin )
-Converted to Cpp: Nov, 2023 (Arghya Bhattacharya, Stony Brook CS)
 */
 
 #include <stdio.h>
@@ -11,16 +10,10 @@ Converted to Cpp: Nov, 2023 (Arghya Bhattacharya, Stony Brook CS)
 #include <time.h>
 #include <sys/resource.h>
 #include <sys/time.h>
-#include <thread>
-#include <chrono>
-#include <unistd.h>
-#include <iostream>
-#include <fstream>
-#define DEFAULT_BASE 32
-#include <vector>
-#define MAX_ALPHABET_SIZE 256
 
-#include "../tools/util.h"
+#define DEFAULT_BASE 32
+
+#define MAX_ALPHABET_SIZE 256
 
 #define SYMBOL_TYPE char
 
@@ -29,8 +22,7 @@ Converted to Cpp: Nov, 2023 (Arghya Bhattacharya, Stony Brook CS)
 #define min( a, b ) ( ( a ) < ( b ) ) ? ( a ) : ( b )
 
 #define BIDX( j, i ) ( ( ( j ) << LOG_BASE_N ) + j + i )
-using namespace std;
-void lcs_inverted_triangle( int bi, int bj, int n );
+
 int MAX_N;
 int BASE_N;
 int LOG_BASE_N;
@@ -120,7 +112,7 @@ int myceil( double v )
 
 int allocate_memory( int m, int n, int r, int b )
 {
-  int i, nn, mm;
+  int i, d, nn, mm;
 
   nn = 1;
 
@@ -249,6 +241,7 @@ int get_m_n_sep( int *m, int *n )
 
 void copy_seq( int j )
 {
+  int i;
 
   nx = nxs[ j ];
   ny = nys[ j ];
@@ -257,8 +250,9 @@ void copy_seq( int j )
   Y = YS[ j ];
 }
 
+void lcs_inverted_triangle( int bi, int bj, int n );
 
-int lcs_straight_triangle( int bi, int bj, int n )
+void lcs_straight_triangle( int bi, int bj, int n )
 {
   int i, j, k, l, lt, nn;
 
@@ -289,8 +283,6 @@ int lcs_straight_triangle( int bi, int bj, int n )
       if ( xp >= bi + nn ) lcs_straight_triangle( bi + nn, bj, nn );
       if ( yp >= bj + nn ) lcs_straight_triangle( bi, bj + nn, nn );
     }
-
-  return 0;
 }
 
 
@@ -434,7 +426,7 @@ void rec_LCS( int bi, int bj, int n, int f )
 
 void rec_linear_LCS( int r, int n )
 {
-  int j;
+  int i, j, k, l, t;
 
   nx = nxs[ r ];
   ny = nys[ r ];
@@ -521,10 +513,10 @@ char *conv_sec( double t, char *st )
 
 int main( int argc, char *argv[ ] )
 {
-  int i, l, m, n, r, b, prn;
+  int i, l, m, n, nn, r, b, prn;
   double ut, st, tt;
   char str[ 50 ];
-  // output.open("output2",std::ios_base::app);
+
   printf( "Prog: %s\n\n", argv[ 0 ] );
 
   if ( argc < 3 )
@@ -588,7 +580,9 @@ int main( int argc, char *argv[ ] )
 
   if ( argc > b + 4 ) prn = atoi( argv[ b + 4 ] );
   else prn = 0;
+    
   if ( !allocate_memory( m, n, r, BASE_N )) return 0;
+
   if ( b == 0 )
     {
      if ( !read_data( r ) )
@@ -612,13 +606,9 @@ int main( int argc, char *argv[ ] )
   printf( "number of runs = %d, base case = %d\n\n", r, BASE_N );
 
   getrusage( RUSAGE_SELF, &ru[ 0 ] );
-  struct timeval timecheck;
-  long start,end; 
+
   for ( i = 0; i < r; i++ )
      {
-      print_io_data();
-      // disable_oom_killer();
-      double timer_start = get_wall_time();
       rec_linear_LCS( i, MAX_N );
       zps[ i ] = zp;
       if ( prn )
@@ -626,12 +616,7 @@ int main( int argc, char *argv[ ] )
          find_rec_LCS( );
          verify( );
         }
-      double timer_end = get_wall_time();
-      cout << "Real time to finish lcs-oblivious: " 
-        << timer_end - timer_start << endl;
-      print_io_data();
       getrusage( RUSAGE_SELF, &ru[ i + 1 ] );
-      print_mem_data();
      }
 
   ut =  ru[ r ].ru_utime.tv_sec + ( ru[ r ].ru_utime.tv_usec * 0.000001 )
@@ -660,7 +645,7 @@ int main( int argc, char *argv[ ] )
 
   printf( "\n" );
 
-  //free_memory( r );
+  free_memory( r );
 
-  return 0;
+  return 1;
 }
